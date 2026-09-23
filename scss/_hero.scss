@@ -1,0 +1,190 @@
+// =====================================================
+// Hero Slider / Page Header
+// =====================================================
+
+.hero-slider {
+  position: relative;
+  height: 100vh;
+  min-height: 640px;
+  overflow: hidden;
+
+  .swiper, .swiper-wrapper, .swiper-slide { height: 100%; }
+}
+
+.hero-slide {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: $cream;
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.08);
+    transition: transform 8s ease-out;
+  }
+
+  &.swiper-slide-active .hero-bg { transform: scale(1); }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(31,38,32,0.45), rgba(31,38,32,0.6));
+    z-index: 1;
+  }
+
+  .container { position: relative; z-index: 2; }
+}
+
+.hero-content {
+  max-width: 720px;
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: $gold-light;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease 0.3s, transform 1s ease 0.3s;
+  }
+
+  .hero-title {
+    font-family: $font-display;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    color: $cream;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease 0.5s, transform 1s ease 0.5s;
+  }
+
+  .hero-text {
+    font-size: 1.05rem;
+    color: rgba($cream, 0.85);
+    margin-bottom: 2.25rem;
+    max-width: 560px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease 0.7s, transform 1s ease 0.7s;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease 0.9s, transform 1s ease 0.9s;
+  }
+}
+
+.swiper-slide-active .hero-content {
+  .hero-tag, .hero-title, .hero-text, .hero-cta {
+    opacity: 1; transform: translateY(0);
+  }
+}
+
+.hero-nav {
+  position: absolute;
+  bottom: 3rem;
+  right: 3rem;
+  z-index: 5;
+  display: flex;
+  gap: 0.75rem;
+
+  button {
+    width: 54px; height: 54px;
+    border: 1px solid rgba($cream, 0.4);
+    background: transparent;
+    color: $cream;
+    cursor: pointer;
+    transition: $transition-base;
+
+    &:hover { background: $cream; color: $ink; border-color: $cream; }
+  }
+}
+
+.hero-pagination {
+  position: absolute;
+  left: 3rem;
+  bottom: 3.2rem;
+  z-index: 5;
+  font-family: $font-display;
+  font-size: 1.2rem;
+  color: $cream;
+  letter-spacing: 0.1em;
+
+  .current { font-size: 2rem; color: $gold-light; }
+  .divider { display: inline-block; width: 50px; height: 1px; background: rgba($cream, 0.4); margin: 0 0.5rem; vertical-align: middle; }
+}
+
+@media (max-width: 767.98px) {
+  .hero-slider { min-height: 560px; }
+  .hero-nav, .hero-pagination { display: none; }
+}
+
+// Page header (interior pages)
+.page-header {
+  position: relative;
+  padding: 11rem 0 5rem;
+  background: $sand;
+  text-align: center;
+  overflow: hidden;
+
+  &.has-image {
+    color: $cream;
+    background-size: cover;
+    background-position: center;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(31,38,32,0.4), rgba(31,38,32,0.65));
+    }
+
+    .container { position: relative; z-index: 2; }
+    .page-title, .breadcrumb a, .breadcrumb-item.active { color: $cream; }
+    .breadcrumb-item + .breadcrumb-item::before { color: rgba($cream, 0.6); }
+  }
+
+  .page-title {
+    font-family: $font-display;
+    font-style: italic;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 1rem;
+    color: $ink;
+  }
+
+  .breadcrumb {
+    display: inline-flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+
+    li + li::before {
+      content: "/";
+      margin: 0 0.6rem;
+      color: $gold;
+    }
+
+    a { color: inherit; }
+    .active { color: $gold; }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .page-header { padding: 8rem 0 3.5rem; }
+}

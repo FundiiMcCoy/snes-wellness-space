@@ -1,0 +1,112 @@
+// =====================================================
+// Base / typography / utilities
+// =====================================================
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: $font-body;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: $body;
+  background: $cream;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a {
+  color: $sage-dark;
+  text-decoration: none;
+  transition: color 0.25s $ease;
+
+  &:hover, &:focus { color: $gold; }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display;
+  font-weight: 500;
+  color: $ink;
+  margin: 0 0 1rem;
+  line-height: 1.2;
+}
+
+h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+h3 { font-size: clamp(1.6rem, 2.4vw, 2.25rem); }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+p { margin: 0 0 1rem; }
+.lead { font-size: 1.125rem; color: lighten($body, 5%); }
+
+.text-script {
+  font-family: $font-script;
+  font-size: 2rem;
+  color: $gold;
+  line-height: 1;
+}
+
+.section-tag {
+  display: inline-block;
+  font-family: $font-body;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: $gold;
+  margin-bottom: 1rem;
+
+  &::before, &::after {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: $gold;
+    vertical-align: middle;
+    margin: 0 0.75rem;
+  }
+}
+
+.section-title {
+  font-family: $font-display;
+  font-weight: 500;
+  font-style: italic;
+  margin-bottom: 1rem;
+
+  em { font-style: normal; color: $sage; }
+}
+
+.section-divider {
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: $gold;
+  margin: 1.25rem auto;
+}
+
+.bg-sand { background: $sand !important; }
+.bg-sand-light { background: $sand-light !important; }
+.bg-sand-dark { background: $sand-dark !important; }
+.bg-sage { background: $sage !important; color: $cream; }
+.bg-ink { background: $ink !important; color: $cream; }
+
+.text-sage { color: $sage !important; }
+.text-gold { color: $gold !important; }
+.text-ink { color: $ink !important; }
+.text-cream { color: $cream !important; }
+.text-muted-2 { color: $muted !important; }
+
+.section { padding: 7rem 0; }
+@media (max-width: 767.98px) { .section { padding: 4.5rem 0; } }
+
+.section-sm { padding: 4rem 0; }
+
+::selection { background: $sage; color: $cream; }

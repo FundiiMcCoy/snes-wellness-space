@@ -1,0 +1,70 @@
+// =====================================================
+// Sereniva — Spa & Wellness HTML Template
+// SCSS Variables
+// =====================================================
+
+// Brand palette
+$sand:        #F4ECE0;
+$sand-light:  #FBF7F1;
+$sand-dark:   #E6DBC9;
+$cream:       #FFFDF8;
+
+$sage:        #7A8A6E;     // primary
+$sage-dark:   #5C6B52;
+$sage-light:  #A8B49C;
+
+$gold:        #B89460;     // accent
+$gold-light:  #D4B587;
+
+$ink:         #1F2620;     // headings
+$body:        #5A5A52;     // body text
+$muted:       #8A8A82;
+$line:        #E5DFD3;
+
+$white:       #FFFFFF;
+$black:       #000000;
+
+// Bootstrap variable overrides
+$primary:     $sage;
+$secondary:   $gold;
+$body-bg:     $cream;
+$body-color:  $body;
+$border-color: $line;
+
+// Typography
+$font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+$font-body:    'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+$font-script:  'Italianno', cursive;
+
+$font-size-base: 1rem;       // 16px
+$line-height-base: 1.7;
+
+$h1-font-size: 4rem;
+$h2-font-size: 3rem;
+$h3-font-size: 2.25rem;
+$h4-font-size: 1.625rem;
+$h5-font-size: 1.25rem;
+$h6-font-size: 1rem;
+
+$headings-font-family: $font-display;
+$headings-font-weight: 500;
+$headings-line-height: 1.2;
+$headings-color: $ink;
+
+// Layout
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1320px
+);
+
+$grid-gutter-width: 1.75rem;
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
+
+// Transitions
+$ease: cubic-bezier(0.4, 0, 0.2, 1);
+$transition-base: all 0.35s $ease;

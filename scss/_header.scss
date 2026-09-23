@@ -1,0 +1,356 @@
+// =====================================================
+// Header / Navigation / Mobile menu
+// =====================================================
+
+.topbar {
+  background: $ink;
+  color: rgba($cream, 0.7);
+  padding: 0.6rem 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+
+  a { color: rgba($cream, 0.7); &:hover { color: $gold; } }
+  .topbar-info { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+  .topbar-info i { margin-right: 0.4rem; color: $gold; }
+  .topbar-social a { margin-left: 0.85rem; }
+}
+
+@media (max-width: 767.98px) {
+  .topbar { display: none; }
+}
+
+.site-header {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  background: transparent;
+  transition: background 0.4s $ease, box-shadow 0.4s $ease, padding 0.4s $ease;
+
+  &.has-topbar { top: 40px; }
+
+  &.is-sticky {
+    position: fixed;
+    top: 0;
+    background: rgba($cream, 0.97);
+    box-shadow: 0 4px 30px rgba($ink, 0.06);
+    backdrop-filter: blur(8px);
+
+    .nav-link { color: $ink; }
+  }
+
+  // header on dark hero
+  &.header-on-dark .nav-link { color: $cream; }
+  &.header-on-dark.is-sticky .nav-link { color: $ink; }
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 0;
+}
+
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  font-family: $font-display;
+  font-size: 1.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: $ink;
+
+  img { height: 44px; width: auto; }
+  .site-header.header-on-dark:not(.is-sticky) & { color: $cream; }
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  > li { position: relative; }
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 0.5rem 0;
+  font-family: $font-body;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: $ink;
+  position: relative;
+  cursor: pointer;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 0;
+    height: 1px;
+    background: $gold;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s $ease;
+  }
+
+  &:hover, &.active {
+    color: $gold;
+    &::after { transform: scaleX(1); }
+  }
+}
+
+.has-submenu > .nav-link::before {
+  content: "+";
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.85rem;
+  color: $gold;
+  font-weight: 400;
+}
+
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: -1rem;
+  min-width: 220px;
+  background: $cream;
+  border: 1px solid $line;
+  padding: 0.5rem 0;
+  list-style: none;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s $ease, transform 0.25s $ease, visibility 0s 0.25s;
+  box-shadow: 0 20px 50px rgba($ink, 0.1);
+  z-index: 60;
+
+  li a {
+    display: block;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $ink;
+
+    &:hover { background: $sand-light; color: $gold; }
+  }
+}
+
+.has-submenu:hover > .submenu,
+.has-submenu:focus-within > .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 0.25s $ease, transform 0.25s $ease, visibility 0s 0s;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  position: relative;
+
+  &:hover { color: $gold; }
+
+  .badge-count {
+    position: absolute;
+    top: 4px; right: 4px;
+    width: 18px; height: 18px;
+    background: $gold;
+    color: $cream;
+    font-size: 0.65rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.menu-toggle {
+  display: none;
+  width: 44px; height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+
+  span {
+    display: block;
+    width: 26px;
+    height: 1.5px;
+    background: currentColor;
+    margin: 5px auto;
+    transition: all 0.3s $ease;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .nav-list, .header-actions .btn-book { display: none; }
+  .menu-toggle { display: inline-flex; align-items: center; justify-content: center; flex-direction: column; }
+}
+
+// =====================================================
+// Off-canvas mobile menu
+// =====================================================
+.mobile-menu {
+  position: fixed;
+  top: 0; right: 0;
+  width: 100%;
+  max-width: 380px;
+  height: 100vh;
+  background: $cream;
+  z-index: 200;
+  padding: 2rem 1.75rem;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.5s $ease;
+  box-shadow: -10px 0 40px rgba($ink, 0.15);
+
+  &.is-open { transform: translateX(0); }
+}
+
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba($ink, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  z-index: 150;
+  transition: opacity 0.4s $ease, visibility 0s 0.4s;
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s $ease;
+  }
+}
+
+.mobile-menu-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid $line;
+  margin-bottom: 1rem;
+}
+
+.mobile-menu-close {
+  width: 40px; height: 40px;
+  border: 1px solid $line;
+  background: transparent;
+  color: $ink;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover { background: $sage; color: $cream; border-color: $sage; }
+}
+
+.mobile-nav {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 2rem;
+
+  > li {
+    border-bottom: 1px solid $line;
+  }
+
+  a {
+    display: block;
+    padding: 1rem 0;
+    font-family: $font-display;
+    font-size: 1.4rem;
+    color: $ink;
+
+    &:hover { color: $gold; padding-left: 0.5rem; }
+  }
+
+  .submenu-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+
+    .icon {
+      width: 24px; height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid $line;
+      font-size: 1rem;
+      color: $sage;
+      transition: transform 0.3s $ease;
+    }
+  }
+
+  .mobile-submenu {
+    list-style: none;
+    padding: 0 0 0.75rem 0.5rem;
+    margin: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s $ease;
+
+    li { border: 0; }
+    a {
+      font-family: $font-body;
+      font-size: 0.95rem;
+      padding: 0.5rem 0;
+      letter-spacing: 0.05em;
+    }
+  }
+
+  .is-expanded {
+    .submenu-toggle .icon { transform: rotate(45deg); border-color: $gold; color: $gold; }
+    .mobile-submenu { max-height: 500px; }
+  }
+}
+
+.mobile-contact {
+  padding-top: 1.5rem;
+  border-top: 1px solid $line;
+  font-size: 0.9rem;
+
+  p { margin-bottom: 0.5rem; }
+  i { color: $gold; margin-right: 0.5rem; }
+
+  .mobile-social {
+    margin-top: 1rem;
+    a {
+      display: inline-flex;
+      width: 38px; height: 38px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid $line;
+      color: $ink;
+      margin-right: 0.4rem;
+      &:hover { background: $sage; color: $cream; border-color: $sage; }
+    }
+  }
+}

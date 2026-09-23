@@ -1,0 +1,84 @@
+// =====================================================
+// Buttons
+// =====================================================
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 2.1rem;
+  font-family: $font-body;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+  transition: $transition-base;
+  position: relative;
+  overflow: hidden;
+  line-height: 1;
+
+  &:focus-visible { outline: 2px solid $gold; outline-offset: 3px; }
+}
+
+.btn-primary {
+  background: $sage;
+  color: $cream;
+  border-color: $sage;
+
+  &:hover, &:focus {
+    background: $sage-dark;
+    border-color: $sage-dark;
+    color: $cream;
+  }
+}
+
+.btn-gold {
+  background: $gold;
+  color: $cream;
+  border-color: $gold;
+
+  &:hover, &:focus {
+    background: darken($gold, 8%);
+    border-color: darken($gold, 8%);
+    color: $cream;
+  }
+}
+
+.btn-outline {
+  background: transparent;
+  color: $ink;
+  border-color: $ink;
+
+  &:hover, &:focus { background: $ink; color: $cream; }
+}
+
+.btn-outline-light {
+  background: transparent;
+  color: $cream;
+  border-color: $cream;
+
+  &:hover, &:focus { background: $cream; color: $ink; }
+}
+
+.btn-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: $font-body;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: $ink;
+  border-bottom: 1px solid $ink;
+  padding-bottom: 4px;
+
+  &:hover { color: $gold; border-color: $gold; }
+}
+
+.btn-lg { padding: 1.1rem 2.5rem; font-size: 0.82rem; }
+.btn-sm { padding: 0.7rem 1.5rem; font-size: 0.7rem; }
