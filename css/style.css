@@ -726,7 +726,7 @@ header:not(.is-sticky) .icon-btn:hover {
 
 .mobile-contact {
   padding-top: 1.5rem;
-  border-top: 1px solid #e5dfd3;
+  /* border-top: 1px solid #e5dfd3; */
   font-size: 0.9rem;
 }
 .mobile-contact p {
@@ -2029,5 +2029,13 @@ aside h3 {
 
 .whatsapp-float i {
   line-height: 1;
+}
+
+/* Founder section - mobile spacing */
+@media (max-width: 767px) {
+  .founder-content {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
 }
 /*# sourceMappingURL=style.css.map */
