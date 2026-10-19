@@ -25,33 +25,45 @@
   }
 
   /* ---------- Mobile menu ---------- */
-  var menuToggle = document.querySelector('.menu-toggle');
-  var mobileMenu = document.querySelector('.mobile-menu');
-  var mobileOverlay = document.querySelector('.mobile-menu-overlay');
-  var mobileClose = document.querySelector('.mobile-menu-close');
 
-  function openMenu() {
-    if (mobileMenu) mobileMenu.classList.add('is-open');
-    if (mobileOverlay) mobileOverlay.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeMenu() {
-    if (mobileMenu) mobileMenu.classList.remove('is-open');
-    if (mobileOverlay) mobileOverlay.classList.remove('is-open');
-    document.body.style.overflow = '';
-  }
+/* ---------- Mobile menu ---------- */
+var menuToggle = document.querySelector('.menu-toggle');
+var mobileMenu = document.querySelector('.mobile-menu');
+var mobileOverlay = document.querySelector('.mobile-menu-overlay');
+var mobileClose = document.querySelector('.mobile-menu-close');
 
-  if (menuToggle) menuToggle.addEventListener('click', openMenu);
-  if (mobileClose) mobileClose.addEventListener('click', closeMenu);
-  if (mobileOverlay) mobileOverlay.addEventListener('click', closeMenu);
+function openMenu() {
+  if (mobileMenu) mobileMenu.classList.add('is-open');
+  if (mobileOverlay) mobileOverlay.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+  if (menuToggle) menuToggle.setAttribute('aria-expanded', 'true');
+}
 
-  // Mobile submenu accordion
-  document.querySelectorAll('.mobile-nav .submenu-toggle').forEach(function (btn) {
-    btn.addEventListener('click', function (e) {
-      e.preventDefault();
-      btn.parentElement.classList.toggle('is-expanded');
-    });
+function closeMenu() {
+  if (mobileMenu) mobileMenu.classList.remove('is-open');
+  if (mobileOverlay) mobileOverlay.classList.remove('is-open');
+  document.body.style.overflow = '';
+  if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+}
+
+if (menuToggle) menuToggle.addEventListener('click', openMenu);
+if (mobileClose) mobileClose.addEventListener('click', closeMenu);
+if (mobileOverlay) mobileOverlay.addEventListener('click', closeMenu);
+
+// Allow mobile navigation links to work normally
+document.querySelectorAll('.mobile-nav a').forEach(function (link) {
+  link.addEventListener('click', function () {
+    closeMenu();
   });
+});
+
+// Only toggle submenus when an actual submenu button is clicked
+document.querySelectorAll('.mobile-nav .submenu-toggle button').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    btn.closest('li').classList.toggle('is-expanded');
+  });
+});
+
 
   /* ---------- Hero slider (Swiper) ---------- */
   if (typeof Swiper !== 'undefined') {
