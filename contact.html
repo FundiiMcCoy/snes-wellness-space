@@ -166,28 +166,45 @@
                     <h2 class="section-title">We'd love to <em>hear from you</em>
                     </h2>
                     <p>Send us a note and we'll respond within one business day.</p>
-                    <form id="contactForm" class="row g-3">
-                        <div class="col-md-6">
-                            <label class="form-label" for="cn">Name</label>
-                            <input id="cn" class="form-control" required>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label" for="ce">Email</label>
-                            <input id="ce" type="email" class="form-control" required>
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label" for="csub">Subject</label>
-                            <input id="csub" class="form-control">
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label" for="cm">Message</label>
-                            <textarea id="cm" rows="5" class="form-control"></textarea>
-                        </div>
-                        <div class="col-12">
-                            <button class="btn btn-primary" type="submit">Send Message</button>
-                            <p class="form-status mt-3 mb-0"></p>
-                        </div>
-                    </form>
+                   
+<form id="contactForm" class="row g-3">
+
+    <div class="col-md-6">
+        <label class="form-label" for="cn">Name</label>
+        <input id="cn" name="name" type="text"
+               class="form-control" required>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label" for="ce">Email</label>
+        <input id="ce" name="email" type="email"
+               class="form-control" required>
+    </div>
+
+    <div class="col-12">
+        <label class="form-label" for="csub">Subject</label>
+        <input id="csub" name="subject" type="text"
+               class="form-control" required>
+    </div>
+
+    <div class="col-12">
+        <label class="form-label" for="cm">Message</label>
+        <textarea id="cm" name="message" rows="5"
+                  class="form-control" required></textarea>
+    </div>
+
+    <div class="col-12">
+        <button class="btn btn-primary" type="submit">
+            Send Message
+        </button>
+
+        <p class="form-status mt-3 mb-0"
+           id="formStatus" role="status"
+           aria-live="polite"></p>
+    </div>
+
+</form>
+
                 </div>
                 <aside class="col-lg-5">
                     <div class="bg-sand p-4 mb-4">
@@ -275,8 +292,50 @@
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
     <script src="js/main.js"></script>
+
+<script>
+document.getElementById('contactForm')
+    .addEventListener('submit', async function (e) {
+
+    e.preventDefault();
+
+    const form = this;
+    const status = document.getElementById('formStatus');
+    const button = form.querySelector('button[type="submit"]');
+
+    button.disabled = true;
+    button.textContent = 'Sending...';
+    status.textContent = '';
+
+    try {
+        const response = await fetch('contact-handler.php', {
+            method: 'POST',
+            body: new FormData(form)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Message failed.');
+        }
+
+        status.style.color = 'green';
+        status.textContent = result.message;
+        form.reset();
+
+    } catch (error) {
+        status.style.color = 'red';
+        status.textContent =
+            'Unable to send your message. Please try again.';
+    } finally {
+        button.disabled = false;
+        button.textContent = 'Send Message';
+    }
+});
+</script>
+
      <!-- WhatsApp Floating Button -->
-<a href="https://wa.me/27714567579?text=Hi%20Sne%27s%20Wellness%20Space%2C%20I%27d%20like%20to%20make%20an%20enquiry."
+<a href="https://wa.me/27664953697?text=Hi%20Sne%27s%20Wellness%20Space%2C%20I%27d%20like%20to%20make%20an%20enquiry."
    class="whatsapp-float"
    target="_blank"
    rel="noopener noreferrer"
