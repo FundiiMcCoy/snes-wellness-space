@@ -43,7 +43,7 @@ try {
     $mail->Username = 'info@sneswellnessspace.co.za';
 
     // Store this securely outside public_html
-    $mail->Password = getenv('!nf0@Snes');
+    $mail->Password = getenv('SNES_SMTP_PASSWORD');
 
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
     $mail->Port = 465;
