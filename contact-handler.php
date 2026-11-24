@@ -6,6 +6,7 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
 require __DIR__ . '/vendor/autoload.php';
+$config = require '/home/sneswellnessspac/private_config/mail-config.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -37,16 +38,13 @@ $mail = new PHPMailer(true);
 try {
     $mail->isSMTP();
 
-    // Replace with your actual HostAfrica SMTP hostname
-    $mail->Host = 'sneswellnessspace.co.za';
-    $mail->SMTPAuth = true;
-    $mail->Username = 'info@sneswellnessspace.co.za';
+  $mail->Host = $config['smtp_host'];
+$mail->SMTPAuth = true;
+$mail->Username = $config['smtp_username'];
+$mail->Password = $config['smtp_password'];
 
-    // Store this securely outside public_html
-    $mail->Password = getenv('SNES_SMTP_PASSWORD');
-
-    $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-    $mail->Port = 465;
+$mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+$mail->Port = $config['smtp_port'];
 
     $mail->setFrom(
         'info@sneswellnessspace.co.za',

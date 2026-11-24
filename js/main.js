@@ -186,19 +186,7 @@ document.querySelectorAll('.mobile-nav .submenu-toggle button').forEach(function
     });
   }
 
-  /* ---------- Contact form (front-end demo) ---------- */
-  var contactForm = document.querySelector('#contactForm');
-  if (contactForm) {
-    contactForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var status = contactForm.querySelector('.form-status');
-      if (status) {
-        status.textContent = 'Thank you! Your message has been sent successfully.';
-        status.style.color = '#7A8A6E';
-      }
-      contactForm.reset();
-    });
-  }
+  
 
   /* ---------- Booking form (front-end demo) ---------- */
   var bookingForm = document.querySelector('#bookingForm');
