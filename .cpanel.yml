@@ -1,0 +1,10 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/sneswellnessspac/public_html/
+    - /bin/cp -f *.html "$DEPLOYPATH"
+    - /bin/cp -f contact-handler.php "$DEPLOYPATH"
+    - /usr/bin/rsync -a css/ "${DEPLOYPATH}css/"
+    - /usr/bin/rsync -a js/ "${DEPLOYPATH}js/"
+    - /usr/bin/rsync -a --exclude='.DS_Store' --exclude='Archive.zip' images/ "${DEPLOYPATH}images/"
+    - /usr/bin/rsync -a vendor/ "${DEPLOYPATH}vendor/"
