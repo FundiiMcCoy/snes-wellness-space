@@ -2038,4 +2038,94 @@ aside h3 {
     padding-right: 24px;
   }
 }
+
 /*# sourceMappingURL=style.css.map */
+/* Holiday Announcement Popup */
+
+.holiday-popup[hidden] {
+  display: none !important;
+}
+
+.holiday-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.holiday-popup-content {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  animation: holidayPopupFade 0.4s ease;
+}
+
+.holiday-popup-content img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.holiday-popup-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #222222;
+  font-size: 28px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.holiday-popup-close:hover {
+  background: #c4a46c;
+  color: #ffffff;
+}
+
+body.holiday-popup-open {
+  overflow: hidden;
+}
+
+@keyframes holidayPopupFade {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 767px) {
+  .holiday-popup {
+    padding: 15px;
+  }
+
+  .holiday-popup-content img {
+    max-height: 85dvh;
+    border-radius: 8px;
+  }
+}

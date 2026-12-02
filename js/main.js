@@ -203,3 +203,64 @@ document.querySelectorAll('.mobile-nav .submenu-toggle button').forEach(function
   }
 
 })();
+/* Holiday Announcement Popup */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const popup = document.getElementById("holidayPopup");
+    const closeButton = document.getElementById("closeHolidayPopup");
+
+    if (!popup || !closeButton) return;
+
+    // Automatically expire on 5 January 2027
+    // South African Standard Time
+    const expiryDate = new Date("2027-01-05T00:00:00+02:00");
+
+    if (new Date() >= expiryDate) return;
+
+    let previousFocus;
+
+    function openPopup() {
+        previousFocus = document.activeElement;
+        popup.hidden = false;
+        document.body.classList.add("holiday-popup-open");
+        closeButton.focus();
+    }
+
+    function closePopup() {
+        popup.hidden = true;
+        document.body.classList.remove("holiday-popup-open");
+
+        if (previousFocus) {
+            previousFocus.focus();
+        }
+    }
+
+    // Show popup after 800 milliseconds
+    setTimeout(openPopup, 800);
+
+    // Close using the X button
+    closeButton.addEventListener("click", closePopup);
+
+    // Close when clicking outside the image
+    popup.addEventListener("click", function (event) {
+        if (event.target === popup) {
+            closePopup();
+        }
+    });
+
+    // Keyboard accessibility
+    document.addEventListener("keydown", function (event) {
+        if (popup.hidden) return;
+
+        if (event.key === "Escape") {
+            closePopup();
+        }
+
+        if (event.key === "Tab") {
+            event.preventDefault();
+            closeButton.focus();
+        }
+    });
+
+});
